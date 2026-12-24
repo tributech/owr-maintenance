@@ -98,8 +98,10 @@
       align-items: center;
       gap: 0.625rem;
       background: #1C1C1C;
-      border-radius: 9999px;
-      padding: 0.625rem 1.25rem;
+      border-radius: 1.25rem;
+      padding: 0.75rem 1.25rem;
+      text-align: left;
+      line-height: 1.6;
       font-size: 0.875rem;
       font-weight: 600;
       color: #FFD700;
@@ -110,6 +112,8 @@
       height: 18px;
       flex-shrink: 0;
     }
+
+    .eta-card [hidden] { display: none; }
 
     .divider {
       width: 48px;
@@ -155,7 +159,10 @@
         <circle cx="12" cy="12" r="10"/>
         <polyline points="12 6 12 12 16 14"/>
       </svg>
-      <span>Estimated downtime: __MAINTENANCE_DURATION__</span>
+      <div>
+        <div id="start-row" hidden>Started: <time id="start-time" datetime="__MAINTENANCE_START__"></time></div>
+        <div>Estimated downtime: __MAINTENANCE_DURATION__</div>
+      </div>
     </div>
 
     <div class="divider"></div>
@@ -164,5 +171,17 @@
       <a href="https://www.oldworldrankings.com">oldworldrankings.com</a>
     </p>
   </div>
+  <script>
+    // Show the start time in the visitor's own timezone. Stays hidden if no start time was set.
+    (function () {
+      var el = document.getElementById("start-time");
+      var start = new Date(el.getAttribute("datetime"));
+      if (isNaN(start)) return;
+      el.textContent = start.toLocaleString(undefined, {
+        day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short"
+      });
+      document.getElementById("start-row").hidden = false;
+    })();
+  </script>
 </body>
 </html>
